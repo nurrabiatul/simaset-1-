@@ -19,134 +19,184 @@
     </div>
     <div class="d-flex gap-2">
       <a href="https://github.com/nurrabiatul/SIMASET" class="btn btn-outline-dark btn-sm" target="_blank" rel="noopener">Repository GitHub</a>
-      <a href="pengguna.php" class="btn btn-outline-primary btn-sm">Data Pengguna</a>
+      <button type="button" id="btnSwitchView" class="btn btn-outline-primary btn-sm">Data Pengguna</button>
     </div>
   </div>
 </nav>
 
 <div class="container pb-5">
-  <!-- Statistik Kondisi Stok -->
-  <div class="row g-3 mb-4 anim-enter">
-    <div class="col-md-3">
-      <div class="stat-pill h-100">
-        <div class="text-muted small">Total Produk</div>
-        <div class="fs-3 fw-bold">0</div>
+  <!-- VIEW PRODUK (index.php + produk.php + delete.php) -->
+  <div id="viewProduk">
+    <div class="row g-3 mb-4 anim-enter">
+      <div class="col-md-3">
+        <div class="stat-pill h-100">
+          <div class="text-muted small">Total Produk</div>
+          <div id="statTotalProduk" class="fs-3 fw-bold">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-pill h-100">
+          <div class="text-success small fw-semibold">Stok Aman (> 10)</div>
+          <div id="statStokAman" class="fs-3 fw-bold text-success">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-pill h-100">
+          <div class="text-warning small fw-semibold">Stok Menipis (1-10)</div>
+          <div id="statStokMenipis" class="fs-3 fw-bold text-warning">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-pill critical-stat h-100">
+          <div class="text-danger small fw-semibold">Stok Kritis (≤ 5)</div>
+          <div id="statStokKritis" class="fs-3 fw-bold text-danger">0</div>
+        </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="stat-pill h-100">
-        <div class="text-success small fw-semibold">Stok Aman (> 10)</div>
-        <div class="fs-3 fw-bold text-success">0</div>
+
+    <div id="form-produk" class="soft-card mb-4 anim-enter anim-delay-1">
+      <div id="formProdukTitle" class="card-header bg-transparent border-bottom fw-semibold px-4 py-3">Tambah Produk Skincare Baru</div>
+      <div class="card-body p-4">
+        <form id="formProduk" class="row g-3">
+          <input type="hidden" id="produkId" value="">
+          <div class="col-md-2">
+            <label class="form-label">Kode Produk</label>
+            <input type="text" id="produkKode" class="form-control" placeholder="Otomatis (SKN-001)">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Nama Produk Skincare</label>
+            <input type="text" id="produkNama" class="form-control" placeholder="Contoh: Niacinamide 10% Serum" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Kategori</label>
+            <input type="text" id="produkKategori" class="form-control" placeholder="Serum / Cleanser / Sunscreen" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Penanggung Jawab</label>
+            <select id="produkPengguna" class="form-select">
+              <option value="">-- Pilih Pengguna --</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Stok</label>
+            <input type="number" id="produkStok" min="0" class="form-control" value="0" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Harga (Rp)</label>
+            <input type="number" id="produkHarga" min="0" step="100" class="form-control" value="0" required>
+          </div>
+          <div class="col-md-6 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary">Simpan Produk</button>
+            <button type="button" id="btnBatalEditProduk" class="btn btn-outline-secondary d-none">Batal Edit</button>
+          </div>
+        </form>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="stat-pill h-100">
-        <div class="text-warning small fw-semibold">Stok Menipis (1-10)</div>
-        <div class="fs-3 fw-bold text-warning">0</div>
+
+    <div class="soft-card mb-4 anim-enter anim-delay-1">
+      <div class="card-body p-3 p-md-4">
+        <form id="formFilter" class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <input type="text" id="searchInput" class="form-control" placeholder="Cari kode, nama, kategori, atau penanggung jawab...">
+          </div>
+          <div class="col-md-3">
+            <select id="kondisiSelect" class="form-select">
+              <option value="">Semua Kondisi Stok</option>
+              <option value="aman">Stok Aman (> 10)</option>
+              <option value="menipis">Stok Menipis (1-10)</option>
+              <option value="habis">Stok Habis (0)</option>
+            </select>
+          </div>
+          <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-dark">Filter</button>
+            <button type="button" id="btnResetFilter" class="btn btn-outline-secondary">Reset</button>
+          </div>
+        </form>
       </div>
     </div>
-    <div class="col-md-3">
-      <div class="stat-pill critical-stat h-100">
-        <div class="text-danger small fw-semibold">Stok Habis / Kritis</div>
-        <div class="fs-3 fw-bold text-danger">0</div>
+
+    <div class="soft-card anim-enter anim-delay-2">
+      <div class="card-header bg-transparent border-bottom fw-semibold px-4 py-3">Daftar Produk Skincare</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-clean align-middle mb-0">
+            <thead>
+              <tr>
+                <th style="width: 50px;">No</th>
+                <th>Kode</th>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Stok</th>
+                <th>Kondisi Stok</th>
+                <th>Harga</th>
+                <th>Penanggung Jawab</th>
+                <th style="width: 145px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelProdukBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Form Tambah / Edit Produk -->
-  <div id="form-produk" class="soft-card mb-4 anim-enter anim-delay-1">
-    <div class="card-header bg-transparent border-bottom fw-semibold px-4 py-3">Tambah Produk Skincare Baru</div>
-    <div class="card-body p-4">
-      <form id="formProdukStatic" class="row g-3">
-        <div class="col-md-2">
-          <label class="form-label">Kode Produk</label>
-          <input type="text" class="form-control" placeholder="Otomatis (SKN-001)">
+  <!-- VIEW PENGGUNA (pengguna.php) -->
+  <div id="viewPengguna" class="d-none">
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="stat-pill h-100">
+          <div class="text-muted small">Total Pengguna</div>
+          <div id="statTotalPengguna" class="fs-3 fw-bold">0</div>
         </div>
-
-        <div class="col-md-4">
-          <label class="form-label">Nama Produk Skincare</label>
-          <input type="text" class="form-control" placeholder="Contoh: Niacinamide 10% Serum">
-        </div>
-
-        <div class="col-md-3">
-          <label class="form-label">Kategori</label>
-          <input type="text" class="form-control" placeholder="Serum / Cleanser / Sunscreen">
-        </div>
-
-        <div class="col-md-3">
-          <label class="form-label">Penanggung Jawab</label>
-          <select class="form-select">
-            <option value="">-- Pilih Pengguna --</option>
-          </select>
-        </div>
-
-        <div class="col-md-3">
-          <label class="form-label">Stok</label>
-          <input type="number" min="0" class="form-control" value="0">
-        </div>
-
-        <div class="col-md-3">
-          <label class="form-label">Harga (Rp)</label>
-          <input type="number" min="0" step="100" class="form-control" value="0">
-        </div>
-
-        <div class="col-md-6 d-flex align-items-end gap-2">
-          <button type="submit" class="btn btn-primary">Simpan Produk</button>
-        </div>
-      </form>
+      </div>
     </div>
-  </div>
 
-  <!-- Filter & Pencarian -->
-  <div class="soft-card mb-4 anim-enter anim-delay-1">
-    <div class="card-body p-3 p-md-4">
-      <form id="formFilterStatic" class="row g-2 align-items-center">
-        <div class="col-md-5">
-          <input type="text" id="searchInput" class="form-control" placeholder="Cari kode, nama, kategori, atau penanggung jawab...">
-        </div>
-        <div class="col-md-3">
-          <select id="kondisiSelect" class="form-select">
-            <option value="">Semua Kondisi Stok</option>
-            <option value="aman">Stok Aman (> 10)</option>
-            <option value="menipis">Stok Menipis (1-10)</option>
-            <option value="habis">Stok Habis (0)</option>
-          </select>
-        </div>
-        <div class="col-md-4 d-flex gap-2">
-          <button type="submit" class="btn btn-dark">Filter</button>
-          <button type="reset" id="resetBtn" class="btn btn-outline-secondary">Reset</button>
-        </div>
-      </form>
+    <div class="soft-card mb-4">
+      <div id="formPenggunaTitle" class="card-header bg-transparent border-bottom fw-semibold px-4 py-3">Tambah Pengguna Baru</div>
+      <div class="card-body p-4">
+        <form id="formPengguna" class="row g-3">
+          <input type="hidden" id="penggunaId" value="">
+          <div class="col-md-4">
+            <label class="form-label">Nama Pengguna</label>
+            <input type="text" id="penggunaNama" class="form-control" placeholder="Nama lengkap" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Email</label>
+            <input type="email" id="penggunaEmail" class="form-control" placeholder="nama@contoh.com" required>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Peran</label>
+            <select id="penggunaPeran" class="form-select">
+              <option value="Staff">Staff</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div class="col-md-2 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary w-100">Simpan</button>
+            <button type="button" id="btnBatalEditPengguna" class="btn btn-outline-secondary d-none">Batal</button>
+          </div>
+        </form>
+      </div>
     </div>
-  </div>
 
-  <!-- Tabel Produk -->
-  <div class="soft-card anim-enter anim-delay-2">
-    <div class="card-header bg-transparent border-bottom fw-semibold px-4 py-3">Daftar Produk Skincare</div>
-    <div class="card-body p-0">
-      <div class="table-responsive">
-        <table class="table table-clean align-middle mb-0">
-          <thead>
-            <tr>
-              <th style="width: 50px;">No</th>
-              <th>Kode</th>
-              <th>Nama Produk</th>
-              <th>Kategori</th>
-              <th>Stok</th>
-              <th>Kondisi Stok</th>
-              <th>Harga</th>
-              <th>Penanggung Jawab</th>
-              <th style="width: 145px;">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tabelProdukBody">
-            <tr>
-              <td colspan="9" class="text-center py-4">
-                Tampilan statis GitHub Pages — jalankan di server PHP & MySQL (seperti Laragon) untuk mengelola data <code>db_simaset</code>.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="soft-card">
+      <div class="card-header bg-transparent border-bottom fw-semibold px-4 py-3">Daftar Pengguna</div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-clean align-middle mb-0">
+            <thead>
+              <tr>
+                <th style="width: 50px;">No</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Peran</th>
+                <th>Produk Dikelola</th>
+                <th style="width: 145px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelPenggunaBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>

@@ -23,7 +23,6 @@ body {
   min-height: 100vh;
 }
 
-/* Animasi masuk halus */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -47,7 +46,6 @@ body {
   animation-delay: 0.16s;
 }
 
-/* Navbar elegan */
 .app-navbar {
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(10px);
@@ -67,7 +65,6 @@ body {
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
 }
 
-/* Card & summary box */
 .soft-card {
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
@@ -98,7 +95,6 @@ body {
   border-color: var(--critical-border);
 }
 
-/* Tabel & baris smooth */
 .table-clean thead th {
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -123,7 +119,6 @@ body {
   border-bottom: 1px solid #f1f5f9;
 }
 
-/* Indikator Stok Kritis (<= 5 pcs) berwarna merah */
 .row-stok-kritis {
   background-color: var(--critical-bg) !important;
 }
@@ -165,7 +160,6 @@ body {
   }
 }
 
-/* Tombol halus */
 .btn {
   border-radius: 10px;
   transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);

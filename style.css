@@ -1,0 +1,176 @@
+:root {
+  --bg-page: #f5f7fb;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-soft: #e2e8f0;
+  --accent: #2563eb;
+  --critical-bg: #fef2f2;
+  --critical-border: #fecaca;
+  --critical-text: #b91c1c;
+  --critical-badge: #dc2626;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at top right, #eef4ff 0%, var(--bg-page) 45%, #f8fafc 100%);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Animasi masuk halus */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-enter {
+  animation: fadeSlideUp 0.45s var(--ease-smooth) both;
+}
+
+.anim-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.anim-delay-2 {
+  animation-delay: 0.16s;
+}
+
+/* Navbar elegan */
+.app-navbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+/* Card & summary box */
+.soft-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+}
+
+.soft-card:hover {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+}
+
+.stat-pill {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 18px;
+  transition: transform 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
+}
+
+.stat-pill:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+}
+
+.stat-pill.critical-stat {
+  background: var(--critical-bg);
+  border-color: var(--critical-border);
+}
+
+/* Tabel & baris smooth */
+.table-clean thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 12px 14px;
+}
+
+.table-clean tbody tr {
+  transition: background-color 0.22s var(--ease-smooth), transform 0.22s var(--ease-smooth);
+}
+
+.table-clean tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.table-clean tbody td {
+  padding: 13px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Indikator Stok Kritis (<= 5 pcs) berwarna merah */
+.row-stok-kritis {
+  background-color: var(--critical-bg) !important;
+}
+
+.row-stok-kritis:hover {
+  background-color: #fee2e2 !important;
+}
+
+.badge-stok-kritis {
+  background-color: var(--critical-badge);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.22);
+  animation: pulseSoft 2.4s var(--ease-smooth) infinite;
+}
+
+.badge-stok-aman {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-weight: 600;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* Tombol halus */
+.btn {
+  border-radius: 10px;
+  transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
